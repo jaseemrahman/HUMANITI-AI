@@ -47,6 +47,16 @@ python scripts/evaluate.py calibrate   # write classq/calibration.json
 python scripts/evaluate.py judge       # leave-one-out: each class's own note/row is hidden from the judge
 ```
 
+## Results on the 10 labelled samples (leave-one-out)
+
+| Version | Exact | Within one level | Note |
+|---|---|---|---|
+| v1 rubric prompt | 5/10 | 8/10 | all 4 Poor caught, but every error was too harsh |
+| v2 + calibration guidance | 4/10 | 9/10 | bias removed; then added the branded-background rule |
+
+Both runs mostly used `gemini-3.5-flash-lite` because of free-tier quota limits. With 10 samples, one class
+changes accuracy by 10 points, so tuning stopped here to avoid overfitting.
+
 ## Project layout
 
 | File | Purpose |
