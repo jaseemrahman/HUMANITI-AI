@@ -91,7 +91,7 @@ def cmd_judge():
         return {"id": cid, "truth": label, "pred": a.rating, "off_by": off,
                 "confidence": a.confidence, "assessment": a.model_dump()}
 
-    with ThreadPoolExecutor(5) as ex:
+    with ThreadPoolExecutor(2) as ex:
         results = list(ex.map(one, [r for r in samples() if r["label"] in LEVELS]))
     n = len(results)
     exact = sum(r["off_by"] == 0 for r in results)

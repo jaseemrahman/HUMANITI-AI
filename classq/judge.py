@@ -80,10 +80,21 @@ Visual summary: {json.dumps(features.get('vision', {}).get('summary', {}))}
 
 ## Task
 Score each rubric criterion (keys exactly: {', '.join(k for k, _ in RUBRIC)}) from 0-3 with specific evidence,
-then give the overall rating. Guidance from the reviewer notes: camera/face/branded-background problems and missing
-rapport pull a class down to Poor even if teaching content is fine; Excellent needs strong individual engagement
-of every child plus warmth; homework and a proper closing separate Good from Average. Compare this class's
-measurements with the calibration rows before deciding."""
+then give the overall rating.
+
+Calibration guidance (learned from comparing earlier predictions with the reviewers' labels):
+- Ratings are relative to this company's tutors. Almost every class has something to improve; do not rate
+  down for one weak criterion. Decide on the overall picture.
+- Poor is for clearly serious problems: no official branded background, tutor face hidden or camera off for most
+  of the class, OR flat/unhappy communication with no rapport across the whole class. The company treats a
+  missing branded background (branded-background ~0%) as a quality issue on its own -> Poor.
+- Frame metrics are noisy. During screen share the tutor tile is small, so face-visible is only ~20-30% even in
+  Excellent classes. Judge visual metrics RELATIVE to the calibration rows, not as absolute numbers.
+- When a teaching video is played (high MEDIA share), fewer tutor-student exchanges is expected, not a failure.
+- Excellent: every child engaged individually by name, frequent back-and-forth, warmth and praise, puzzles.
+  Good: solid teaching and engagement with one or two gaps (e.g. homework, warmth, conclusion).
+  Average: content is fine but engagement, energy, clarity or homework are noticeably lacking.
+Compare this class's measurements with the calibration rows of each label before deciding."""
 
 
 def assess(features: dict, transcript_text: str, exclude: set[str] = frozenset()) -> Assessment:
