@@ -1,0 +1,6 @@
+gradio==6.32.0
+google-genai==3.6.1
+numpy
+requests
+python-dotenv
+pydantic>=2
