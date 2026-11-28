@@ -1,14 +1,3 @@
----
-title: Class Quality Assessor
-emoji: ♟️
-colorFrom: blue
-colorTo: green
-sdk: gradio
-sdk_version: 6.32.0
-app_file: app.py
-pinned: false
----
-
 # Class Quality Assessor (HUMANITI AI build challenge)
 
 Rates a recorded online chess class for children as **Poor / Average / Good / Excellent** and explains why,
@@ -36,13 +25,13 @@ If no API key is configured the app still runs, with a simple rule-based rating 
 
 ## Run locally
 
-Requirements: Python 3.11, ffmpeg.
+Requirements: Python 3.11, ffmpeg (`packages.txt` installs it on Streamlit Cloud).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 echo "GEMINI_API_KEY=your-key" > .env      # free key: https://aistudio.google.com/apikey
-python app.py                               # http://127.0.0.1:7860
+streamlit run streamlit_app.py              # http://localhost:8501
 ```
 
 Optional: `GEMINI_MODELS` (comma-separated fallback list, default: several Gemini Flash models, tried in order).
@@ -62,7 +51,7 @@ python scripts/evaluate.py judge       # leave-one-out: each class's own note/ro
 
 | File | Purpose |
 |---|---|
-| `app.py` | Gradio interface |
+| `streamlit_app.py` | Streamlit interface |
 | `classq/media.py` | ffmpeg: duration, audio stats, frame sampling, link download |
 | `classq/transcript.py` | VTT parsing, Gemini transcription, interaction statistics |
 | `classq/vision.py` | Frame analysis with Gemini, aggregated to percentages |
